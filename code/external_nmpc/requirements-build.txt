@@ -1,0 +1,6 @@
+numpy==1.26.4
+scipy==1.13.1
+casadi==3.7.2
+matplotlib==3.9.4
+Cython==3.0.12
+Deprecated==1.2.18

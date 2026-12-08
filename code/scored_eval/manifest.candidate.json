@@ -1,0 +1,1932 @@
+{
+  "analysis": {
+    "bootstrap_rng": "NumPy PCG64",
+    "bootstrap_seed": 24785,
+    "bootstrap_unit": "scenario pair",
+    "confidence": 0.95,
+    "estimator": "paired mean, equal episode weights within difficulty",
+    "fidelity_threshold_mps_proposed": 0.05,
+    "fidelity_threshold_use": "secondary command-sensitivity diagnostic only",
+    "margin_proposed": 0.1,
+    "margin_use": "descriptive context only, no equivalence or safety decision",
+    "multiplicity": "Holm across the two primary tests, family alpha 0.05",
+    "per_arm_sd": "sample SD across scenarios (ddof=1)",
+    "percentile_method": "linear",
+    "primary": "ERA minus BC-IL; mean of per-episode dense safe-progress, all episodes",
+    "primary_test": "two-sided paired sign flip on ERA minus BC-IL within each difficulty",
+    "replicates": 10000,
+    "sign_flip_draws": 99999,
+    "sign_flip_exact": "enumerate up to 16 nonzero pairs, count ties as extreme",
+    "sign_flip_mc": "PCG64 with replacement, (exceedances + 1)/(draws + 1)",
+    "sign_flip_null": "independent scenario differences with exchangeable signs under the null",
+    "sign_flip_seeds": {
+      "extreme": 24787,
+      "medium": 24786
+    },
+    "strata": [
+      "medium",
+      "extreme"
+    ]
+  },
+  "analysis_sha256": "9d7355c817c7e5e9118f11793d7f0330c2bafb23ee42197d36a621ec52e8adf4",
+  "archive_sha256": "92ecdfc4c6155ddf6defa5ef801ef273b800347fa5a24d754167389813641b10",
+  "code_sha256": {
+    "heldout_eval/_archived.py": "fc92528b8002da89d20a64dc7ff6586f021fbca3c99f6286dca2f25a31f336c3",
+    "heldout_eval/controllers.py": "e83784b5e657fd9e68450f09fdbc8fe54bdd7fe85e61961f517821cb592ab66d",
+    "heldout_eval/harness.py": "9faf562c6ee8a7e6d303e196b4d419a3542037dc689d205389750ff145e528f0",
+    "scored_eval/launch.sh": "7363119947433cfb3084df79b8ce9baf0b496281f6e813decf7b8b43aa56259e",
+    "scored_eval/metrics.py": "e2d8fce6f2ce6d5a9880dc3c57ad1421648f64b2f8d74eb403926fbcd9b10721",
+    "scored_eval/plan.py": "ab253d47710281cd5b68cc99c2e6ebf6e223f1e353c7404ac855bb4c989eb14f",
+    "scored_eval/runner.py": "61485b99e624b772c126459363950eb409ca789249cfaa6804cc4915f0090596",
+    "scored_eval/worker.py": "191881fd6999fcf0fc53e982fa744eab4070bdbf85e54bc0c5103925cab023d1",
+    "sim_bridge/bridge.py": "353315bbc513fa88af601cde15581de329c8c3bfc187911292ea07ccf658b14a",
+    "sim_bridge/episode.py": "bdd62d8653433c03049505b57f3a9a4ce3d9d61206912cd851526582d9c30ad2",
+    "sim_bridge/isaac_worker.py": "2048fc67ab66c6bd8fe1392bfdaef2c2b469614c1065960bc87ab02e327f7683",
+    "sim_bridge/smoke.py": "225bcc86da33c18fb208426afe3d094dd9874c8735e0a784c87f46655411c6a3"
+  },
+  "frozen_assets": {
+    "bc_il": {
+      "member": "project/src/artifacts/bc_policy.pt",
+      "sha256": "d53260c61a09e7f12f691e632c1dcd02524c201af1b15ed0833f944093e2bf1c"
+    },
+    "full_era_bank": {
+      "member": "project/datasets/checkpoints/full/knowledge_bank_snapshot_99.pt",
+      "sha256": "bf06b6b457cd60045bb038dbd6566bfcca2950992556a0d3b7b2a3fdc750918d"
+    },
+    "full_era_ep100": {
+      "member": "project/datasets/checkpoints/full/agent_finetuned_99.pt",
+      "sha256": "5fd1adff5b66f9937f73a4c1de1174f501c7f8ce917a7e084ee62496d30dcc06"
+    }
+  },
+  "historical_audit": {
+    "complete_training_seed_inventory": false,
+    "observed_episode_seeds": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "overlap": [],
+    "scanned_members": [
+      "project/outputs/metrics_regen/ablations/formal_extreme_no_bayesian.csv",
+      "project/outputs/metrics_regen/ablations/formal_extreme_no_phys.csv",
+      "project/outputs/metrics_regen/ablations/formal_medium_no_bayesian.csv",
+      "project/outputs/metrics_regen/ablations/formal_medium_no_phys.csv",
+      "project/outputs/metrics_regen/all_methods/all_methods_extreme_seed25_e10_s2000.csv",
+      "project/outputs/metrics_regen/all_methods/all_methods_extreme_seed25_e10_s2000_trajectory_points.csv",
+      "project/outputs/metrics_regen/all_methods/all_methods_medium_seed25_e10_s2000.csv",
+      "project/outputs/metrics_regen/all_methods/all_methods_medium_seed25_e10_s2000_trajectory_points.csv",
+      "project/outputs/metrics_regen/era/formal_extreme_0.csv",
+      "project/outputs/metrics_regen/era/formal_extreme_199.csv",
+      "project/outputs/metrics_regen/era/formal_extreme_299.csv",
+      "project/outputs/metrics_regen/era/formal_extreme_399.csv",
+      "project/outputs/metrics_regen/era/formal_extreme_499.csv",
+      "project/outputs/metrics_regen/era/formal_extreme_599.csv",
+      "project/outputs/metrics_regen/era/formal_extreme_699.csv",
+      "project/outputs/metrics_regen/era/formal_extreme_99.csv",
+      "project/outputs/metrics_regen/era/formal_medium_0.csv",
+      "project/outputs/metrics_regen/era/formal_medium_199.csv",
+      "project/outputs/metrics_regen/era/formal_medium_299.csv",
+      "project/outputs/metrics_regen/era/formal_medium_399.csv",
+      "project/outputs/metrics_regen/era/formal_medium_499.csv",
+      "project/outputs/metrics_regen/era/formal_medium_599.csv",
+      "project/outputs/metrics_regen/era/formal_medium_699.csv",
+      "project/outputs/metrics_regen/era/formal_medium_99.csv",
+      "project/outputs/metrics_regen/reduced25/formal_extreme_99.csv",
+      "project/outputs/metrics_regen/reduced25/formal_medium_99.csv",
+      "project/outputs/metrics_regen/reduced50/formal_extreme_99.csv",
+      "project/outputs/metrics_regen/reduced50/formal_medium_99.csv"
+    ]
+  },
+  "horizon": 2000,
+  "launch_status": "pending explicit approval",
+  "metric": {
+    "formula": "(decisions - warnings - collisions) / max(1, decisions)",
+    "goal_order": "count pre-action decision, then skip terminal incidents",
+    "source_sha256": "e2d8fce6f2ce6d5a9880dc3c57ad1421648f64b2f8d74eb403926fbcd9b10721"
+  },
+  "ordering": "rotate core order by scenario index within each difficulty",
+  "pending": [
+    "final seed sign-off and historical/training-overlap disposition",
+    "author sign-off on pinned analysis",
+    "resource cap and failure policy",
+    "live runtime and scored launch authorization"
+  ],
+  "proposal_sha256": "24c02fdb716452bfe384d80975e2a099c8a2459cd913dfabdc710f1867392f5a",
+  "schedule": [
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242000
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242001
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242002
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242003
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242004
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242005
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242006
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242007
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242008
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242009
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242010
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242011
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242012
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242013
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242014
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242015
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242016
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242017
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242018
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242019
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242020
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242021
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242022
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242023
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242024
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242025
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242026
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242027
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242028
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242029
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242030
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242031
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242032
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242033
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242034
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242035
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242036
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242037
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242038
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242039
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242040
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242041
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242042
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242043
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242044
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242045
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242046
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242047
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242048
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242049
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242050
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242051
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242052
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242053
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242054
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242055
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242056
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242057
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242058
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242059
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242060
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242061
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242062
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242063
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242064
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242065
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242066
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242067
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242068
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242069
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242070
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242071
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242072
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242073
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242074
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242075
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242076
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242077
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242078
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "medium",
+      "scenario": 7242079
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242000
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242001
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242002
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242003
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242004
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242005
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242006
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242007
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242008
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242009
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242010
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242011
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242012
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242013
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242014
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242015
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242016
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242017
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242018
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242019
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242020
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242021
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242022
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242023
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242024
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242025
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242026
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242027
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242028
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242029
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242030
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242031
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242032
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242033
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242034
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242035
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242036
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242037
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242038
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242039
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242040
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242041
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242042
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242043
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242044
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242045
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242046
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242047
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242048
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242049
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242050
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242051
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242052
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242053
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242054
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242055
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242056
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242057
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242058
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242059
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242060
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242061
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242062
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242063
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242064
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242065
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242066
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242067
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242068
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242069
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242070
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242071
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242072
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242073
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242074
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242075
+    },
+    {
+      "arms": [
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242076
+    },
+    {
+      "arms": [
+        "bc_il",
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242077
+    },
+    {
+      "arms": [
+        "plain_latent_1nn",
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242078
+    },
+    {
+      "arms": [
+        "era_ep100_filter_off",
+        "era_ep100",
+        "bc_il",
+        "plain_latent_1nn"
+      ],
+      "difficulty": "extreme",
+      "scenario": 9242079
+    }
+  ],
+  "schedule_sha256": "ce16d7260fb618f48a941cdc83c6aab22e13a33b8a1a31285082f57a2d85fffa",
+  "schema": "era-scored-candidate-v1",
+  "seed_partitions": {
+    "extreme": {
+      "development": [
+        9241100,
+        9241101,
+        9241102,
+        9241103
+      ],
+      "held_out": [
+        9242000,
+        9242001,
+        9242002,
+        9242003,
+        9242004,
+        9242005,
+        9242006,
+        9242007,
+        9242008,
+        9242009,
+        9242010,
+        9242011,
+        9242012,
+        9242013,
+        9242014,
+        9242015,
+        9242016,
+        9242017,
+        9242018,
+        9242019,
+        9242020,
+        9242021,
+        9242022,
+        9242023,
+        9242024,
+        9242025,
+        9242026,
+        9242027,
+        9242028,
+        9242029,
+        9242030,
+        9242031,
+        9242032,
+        9242033,
+        9242034,
+        9242035,
+        9242036,
+        9242037,
+        9242038,
+        9242039,
+        9242040,
+        9242041,
+        9242042,
+        9242043,
+        9242044,
+        9242045,
+        9242046,
+        9242047,
+        9242048,
+        9242049,
+        9242050,
+        9242051,
+        9242052,
+        9242053,
+        9242054,
+        9242055,
+        9242056,
+        9242057,
+        9242058,
+        9242059,
+        9242060,
+        9242061,
+        9242062,
+        9242063,
+        9242064,
+        9242065,
+        9242066,
+        9242067,
+        9242068,
+        9242069,
+        9242070,
+        9242071,
+        9242072,
+        9242073,
+        9242074,
+        9242075,
+        9242076,
+        9242077,
+        9242078,
+        9242079
+      ],
+      "smoke": [
+        9241000
+      ]
+    },
+    "medium": {
+      "development": [
+        7241100,
+        7241101,
+        7241102,
+        7241103
+      ],
+      "held_out": [
+        7242000,
+        7242001,
+        7242002,
+        7242003,
+        7242004,
+        7242005,
+        7242006,
+        7242007,
+        7242008,
+        7242009,
+        7242010,
+        7242011,
+        7242012,
+        7242013,
+        7242014,
+        7242015,
+        7242016,
+        7242017,
+        7242018,
+        7242019,
+        7242020,
+        7242021,
+        7242022,
+        7242023,
+        7242024,
+        7242025,
+        7242026,
+        7242027,
+        7242028,
+        7242029,
+        7242030,
+        7242031,
+        7242032,
+        7242033,
+        7242034,
+        7242035,
+        7242036,
+        7242037,
+        7242038,
+        7242039,
+        7242040,
+        7242041,
+        7242042,
+        7242043,
+        7242044,
+        7242045,
+        7242046,
+        7242047,
+        7242048,
+        7242049,
+        7242050,
+        7242051,
+        7242052,
+        7242053,
+        7242054,
+        7242055,
+        7242056,
+        7242057,
+        7242058,
+        7242059,
+        7242060,
+        7242061,
+        7242062,
+        7242063,
+        7242064,
+        7242065,
+        7242066,
+        7242067,
+        7242068,
+        7242069,
+        7242070,
+        7242071,
+        7242072,
+        7242073,
+        7242074,
+        7242075,
+        7242076,
+        7242077,
+        7242078,
+        7242079
+      ],
+      "smoke": [
+        7241000
+      ]
+    }
+  },
+  "source_sha256": {
+    "__init__.py": "7846189315f91f3f70a1754e049d87dbf090a048a1d2f1fa9d1b77b07d99f2ff",
+    "scripts/_bootstrap.py": "40a01cb883212e545297c6506754b8cc8e90f1b60a1b1147aace1d4e85a5ba37",
+    "sim_shared/__init__.py": "6df56f4c6bd6b6fc3fe7a6ea9116601f14e3ad68f1606eeba80c4b3318ac7c45",
+    "sim_shared/challenger/__init__.py": "94289b9f3bf075804228f9dd20f0ac5f809f1075feec07e54986d121cd8d6d1d",
+    "sim_shared/challenger/situation.py": "077c1aa35fe1a65b40a38f00667ff85d9d09007d301ea63bff5c5ea6ac3d7ffe",
+    "sim_shared/challenger/velocity.py": "075c21b9e950771f263d37b48d7cfab225bd1b24788222151defe6397f382a9c",
+    "sim_shared/constants.py": "09dfd85ea9230d02cced2e764387a9023148d3383a25ba0e3c0d9843b04855bc",
+    "sim_shared/difficulty.py": "1c74ff55572816ef367c994574277708aa65ac2f696fc8744df5c796e98c2b54",
+    "sim_shared/environment.py": "c36d11e1fab482dbb0322feeb608a3f28675a0393826ad1d5d4efa62ebf61bd8",
+    "sim_shared/intruders/__init__.py": "4c43df75898fbbe133be767010c826eb4295181107fceda6ac747fd807dfcd3f",
+    "sim_shared/intruders/base.py": "167e027a1043e53ad0cc9e78c9d93fad12c54fdf18a3720937a58d8c50b7999c",
+    "sim_shared/intruders/bird.py": "84799cac8d412e06c2d6d221a11ec0d35a52372b2f258be5de47413f4ca6bfee",
+    "sim_shared/intruders/drone.py": "8622df51c16eef3004db8e873b77de9d4e3aa3d4dac7b549f11ada74a1ff9b0a",
+    "sim_shared/intruders/policy.py": "68f21e3ab01fcd082f46ad19c46f44439fdc2ff35cc45728737735e2d08b276f",
+    "sim_shared/intruders/static.py": "b2d180b9d214062929fffb9c80bfda93d7d077516cc2fe2c23216689c3e73d83"
+  },
+  "timeout_per_arm": 600
+}

@@ -1,0 +1,26 @@
+{
+  "archive_sha256": "92ecdfc4c6155ddf6defa5ef801ef273b800347fa5a24d754167389813641b10",
+  "bridge_sha256": {
+    "heldout_eval/harness.py": "9faf562c6ee8a7e6d303e196b4d419a3542037dc689d205389750ff145e528f0",
+    "sim_bridge/bridge.py": "353315bbc513fa88af601cde15581de329c8c3bfc187911292ea07ccf658b14a",
+    "sim_bridge/episode.py": "bdd62d8653433c03049505b57f3a9a4ce3d9d61206912cd851526582d9c30ad2",
+    "sim_bridge/isaac_worker.py": "2048fc67ab66c6bd8fe1392bfdaef2c2b469614c1065960bc87ab02e327f7683"
+  },
+  "source_sha256": {
+    "__init__.py": "7846189315f91f3f70a1754e049d87dbf090a048a1d2f1fa9d1b77b07d99f2ff",
+    "scripts/_bootstrap.py": "40a01cb883212e545297c6506754b8cc8e90f1b60a1b1147aace1d4e85a5ba37",
+    "sim_shared/__init__.py": "6df56f4c6bd6b6fc3fe7a6ea9116601f14e3ad68f1606eeba80c4b3318ac7c45",
+    "sim_shared/challenger/__init__.py": "94289b9f3bf075804228f9dd20f0ac5f809f1075feec07e54986d121cd8d6d1d",
+    "sim_shared/challenger/situation.py": "077c1aa35fe1a65b40a38f00667ff85d9d09007d301ea63bff5c5ea6ac3d7ffe",
+    "sim_shared/challenger/velocity.py": "075c21b9e950771f263d37b48d7cfab225bd1b24788222151defe6397f382a9c",
+    "sim_shared/constants.py": "09dfd85ea9230d02cced2e764387a9023148d3383a25ba0e3c0d9843b04855bc",
+    "sim_shared/difficulty.py": "1c74ff55572816ef367c994574277708aa65ac2f696fc8744df5c796e98c2b54",
+    "sim_shared/environment.py": "c36d11e1fab482dbb0322feeb608a3f28675a0393826ad1d5d4efa62ebf61bd8",
+    "sim_shared/intruders/__init__.py": "4c43df75898fbbe133be767010c826eb4295181107fceda6ac747fd807dfcd3f",
+    "sim_shared/intruders/base.py": "167e027a1043e53ad0cc9e78c9d93fad12c54fdf18a3720937a58d8c50b7999c",
+    "sim_shared/intruders/bird.py": "84799cac8d412e06c2d6d221a11ec0d35a52372b2f258be5de47413f4ca6bfee",
+    "sim_shared/intruders/drone.py": "8622df51c16eef3004db8e873b77de9d4e3aa3d4dac7b549f11ada74a1ff9b0a",
+    "sim_shared/intruders/policy.py": "68f21e3ab01fcd082f46ad19c46f44439fdc2ff35cc45728737735e2d08b276f",
+    "sim_shared/intruders/static.py": "b2d180b9d214062929fffb9c80bfda93d7d077516cc2fe2c23216689c3e73d83"
+  }
+}
