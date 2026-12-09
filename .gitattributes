@@ -1,0 +1,9 @@
+analysis/** text eol=lf
+tests/** text eol=lf
+*.md text eol=lf
+requirements-analysis.txt text eol=lf
+
+# Override the Markdown default for any archived documentation under pinned paths.
+experiments/code/** -text
+protocols/** -text
+src/** -text

@@ -1,34 +1,42 @@
 # Event-Retrieve-Action (ERA)
 
-Companion code for *Traceable Event-Centric Memory Retrieval for Simulated Unmanned Aerial Vehicle Navigation*. ERA uses stored simulated encounters to select velocity commands and traces those commands back to the retrieved maneuvers.
+Companion code for *Traceable Event-Centric Memory Retrieval for Simulated Unmanned Aerial Vehicle Navigation*. ERA retrieves stored encounter maneuvers and records which candidates contributed to a simulated flight command.
+
+## Start here
+
+- **Read the controller:** [ERA agent](src/era_framework/agents/agent.py), [knowledge bank](src/era_framework/agents/bank.py), and [frozen evaluation controllers](experiments/code/heldout_eval/controllers.py).
+- **Recompute the main analyses:** follow the commands below or see the [reproduction guide](docs/reproduction.md).
+- **Inspect the simulation runs:** see the [experiment map](experiments/README.md) and the [frozen protocols](protocols/).
 
 ## Repository layout
 
-| Path | Contents |
+| Directory | Contents |
 | --- | --- |
-| [`code/source/`](code/source/) | ERA implementation, training code, behavioral cloning, and shared simulation components |
-| [`code/heldout_eval/`](code/heldout_eval/) and [`code/scored_eval/`](code/scored_eval/) | Frozen controller evaluation, scoring, and tests |
-| [`code/analysis/`](code/analysis/) and [`code/protocols/`](code/protocols/) | Primary analysis entry point and frozen experiment schedules |
-| [`code/five_seed_campaign/`](code/five_seed_campaign/) and [`code/clustering_followup/`](code/clustering_followup/) | Five-seed and clustering experiment runners |
-| [`code/external_nmpc/`](code/external_nmpc/) and [`code/external_navrl/`](code/external_navrl/) | External controller adapters |
+| [`src/`](src/) | ERA implementation, training, behavioral cloning, and shared simulator components |
+| [`experiments/`](experiments/) | Archived simulation, evaluation, and baseline runners organized by study |
+| [`analysis/`](analysis/) | CPU entry point for the five-seed and clustering analyses |
+| [`protocols/`](protocols/) | Frozen study schedules, configuration, and artifact digests |
+| [`tests/`](tests/) | CPU tests that run without datasets, checkpoints, or a simulator |
+| [`docs/`](docs/) | Reproduction instructions and input requirements |
 
-The [code guide](code/README.md) maps the remaining directories and explains the archived simulator inputs. Directory names under `code/` follow the relative paths recorded by the experiment launchers and manifests.
+## Quick start
 
-## Reproduce the primary analyses
-
-From the repository root, use Python 3.12 in a virtual environment. Supply the episode CSVs separately.
+Run from the repository root with Python 3.12 in a virtual environment:
 
 ```sh
 python -m pip install -r requirements-analysis.txt
-python -B -m unittest discover -s code/scored_eval -p test_primary_analysis.py
-python -B code/analysis/primary.py five-seed /path/to/flights.csv
-python -B code/analysis/primary.py clustering /path/to/PAIRED_EPISODES.csv
+python -B -m unittest discover -s tests -v
 ```
 
-The analysis commands print estimates and intervals as JSON. The corresponding author can provide the supporting simulation data on reasonable request.
+With the study CSVs supplied separately, recompute the primary score estimates and intervals:
 
-The archived simulation runs used Isaac Sim 5.1 and PyTorch. Simulation reproduction requires the separately supplied checkpoints, memory banks, demonstrations, and workspace assets described in the [code guide](code/README.md). The CPU analysis environment above is sufficient for recomputing the primary statistics from episode CSVs.
+```sh
+python -B analysis/primary.py five-seed /path/to/flights.csv
+python -B analysis/primary.py clustering /path/to/PAIRED_EPISODES.csv
+```
+
+Generated results, datasets, and model checkpoints are not included in the current source tree. Supporting simulation data are available from the corresponding author on reasonable request. Full simulation reproduction additionally requires the archived inputs and runtime described in the [reproduction guide](docs/reproduction.md).
 
 ## License
 
-See [LICENSE](LICENSE) and the license files accompanying the source in [`code/source/`](code/source/).
+See [LICENSE](LICENSE) and the license files accompanying the implementation in [`src/`](src/).
